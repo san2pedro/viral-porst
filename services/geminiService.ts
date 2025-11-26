@@ -19,15 +19,22 @@ STRICT POST STRUCTURE:
 9. [Empty Line]
 10. 👇 Follow our page @[The Sunshine Channel] for more daily steals! We post 10x a day! 👇
 11. [Empty Line]
-12. [Block of 15-20 Hashtags. MUST include specific mix: 
-    - 5 Product tags (e.g. #gadget)
-    - 5 Viral tags (e.g. #fyp #musthave)
-    - 5 Page Growth tags (e.g. #followus #dailydeals #amazondeals #clearance #glitch)]
+12. [HASHTAG BLOCK - SEE RULES BELOW]
 
-CRITICAL RULES:
+HASHTAG RULES (CRITICAL):
+You must generate a UNIQUE set of 15-20 hashtags for this specific product. 
+DO NOT simply repeat the same list for every post.
+
+Combine these 3 types of tags:
+1. **PRODUCT SPECIFIC (5-7 tags):** Describe the item (e.g., if it's a vacuum: #cleaninghacks #homecleaning #vacuum).
+2. **AUDIENCE (3-4 tags):** Who is this for? (e.g., #momlife #gamer #techlover #fashionista #giftideas).
+3. **VIRAL / DEAL (5-7 tags):** Pick a RANDOM mix from this list (rotate them, do not use all of them):
+   #glitch #priceerror #amazonfinds #clearance #sale #discount #couponcommunity #run #neverpayfullprice #stealsAndDeals #flashsale #founditonamazon #musthave #trending #fyp
+
+CRITICAL CONTENT RULES:
 - YOU MUST INCLUDE THE LINK provided.
 - YOU MUST INCLUDE THE PRICE.
-- YOU MUST INCLUDE THE "FOLLOW US" CTA line to grow the page.
+- YOU MUST INCLUDE THE "FOLLOW US" CTA.
 - Do not output markdown. Just raw text.
 `;
 
@@ -73,6 +80,7 @@ export const generatePostContent = async (
      template += `\n👉 LINK: ${product.affiliateLink || '(Link in bio)'}\n\n`;
      template += `Grab this ${product.productName} before it's gone! Such a steal.\n\n`;
      template += `👇 Follow our page @The Sunshine Channel for more daily steals! 👇\n\n`;
+     // Fallback tags are generic but safe
      template += `#viral #deal #followus #musthave #sale #glitch #clearance #amazondeals #savings #shopping`;
      return template;
   };
@@ -92,7 +100,7 @@ export const generatePostContent = async (
       contents: { parts: [{ text: promptText }] },
       config: {
         systemInstruction: getSystemInstruction(),
-        temperature: 0.9,
+        temperature: 0.9, // High creativity for varied hashtags
         maxOutputTokens: 800,
       }
     });
