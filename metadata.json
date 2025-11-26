@@ -1,0 +1,5 @@
+{
+  "name": "ViralPost AI",
+  "description": "A tool to generate viral Facebook affiliate posts from product details or images using Gemini AI.",
+  "requestFramePermissions": []
+}
